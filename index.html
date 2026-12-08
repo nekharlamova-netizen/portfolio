@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Наталья Харламова — Бизнес / Системный аналитик</title>
-<meta name="description" content="Бизнес-аналитик с 10+ годами опыта в автоматизации процессов, интеграциях REST API, 1С, логистике и маркетплейсах.">
+<meta name="description" content="Бизнес-аналитик с 10+ годами опыта в автоматизации процессов, интеграциях REST API, 1С, логистике и маркетплейсах. Владею ИИ-инструментами для ускорения анализа.">
 <style>
   :root{
     --bg:#f6f7fb;
@@ -133,6 +133,22 @@
     font-size:.88rem; color:var(--text-soft); margin-bottom:6px;
   }
 
+  /* Download button */
+  .btn-download{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:24px; padding:12px 16px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff; font-size:.9rem; font-weight:600;
+    border-radius:12px; text-decoration:none;
+    box-shadow:0 4px 14px rgba(79,70,229,.35);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-download:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(79,70,229,.45);
+    opacity:1;
+  }
+
   /* ---------- MAIN ---------- */
   .main{display:flex; flex-direction:column; gap:24px}
 
@@ -168,6 +184,32 @@
     font-size:1rem; color:var(--text-soft); line-height:1.75;
   }
   .summary strong{color:var(--text); font-weight:600}
+
+  /* AI BLOCK */
+  .ai-block{
+    background: linear-gradient(135deg, rgba(79,70,229,.08), rgba(6,182,212,.05));
+    border: 1px solid rgba(79,70,229,.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+  }
+  .ai-block h3 {
+    font-size: 1rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ai-block ul {
+    list-style: none; padding-left: 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ai-block li {
+    position: relative; padding-left: 24px;
+    font-size: .93rem; color: var(--text-soft);
+  }
+  .ai-block li::before {
+    content: "✦"; position: absolute; left: 0;
+    color: var(--accent-2); font-size: 1rem;
+  }
 
   /* TAGS */
   .tags{display:flex; flex-wrap:wrap; gap:8px}
@@ -290,6 +332,11 @@
       </a>
     </div>
 
+    <!-- Кнопка скачивания PDF -->
+    <a href="resume.pdf" download class="btn-download">
+      <span>📄</span> Скачать резюме в PDF
+    </a>
+
     <div class="side-block">
       <h3>Языки</h3>
       <div class="lang-row"><span>Русский</span><span>Родной</span></div>
@@ -318,6 +365,27 @@
         между бизнесом и технической командой: от обсуждения задачи с заказчиком
         до постановки требований разработчикам, тестирования и внедрения.
       </p>
+    </section>
+
+    <!-- AI SKILLS (НОВЫЙ БЛОК) -->
+    <section class="card">
+      <div class="section-title">
+        <span class="bar"></span>
+        <h2>Использование ИИ в работе</h2>
+      </div>
+      <p class="summary">
+        Применяю современные ИИ-инструменты (ChatGPT, Claude, Midjourney) для ускорения анализа и повышения качества документации.
+      </p>
+      
+      <div class="ai-block">
+        <h3>Что это даёт в проектах:</h3>
+        <ul>
+          <li><b>Ускорение рутины:</b> генерация черновиков ТЗ, User Story и инструкций для пользователей.</li>
+          <li><b>Анализ данных:</b> быстрая обработка выгрузок из 1С и баз данных с помощью SQL-запросов.</li>
+          <li><b>Визуализация:</b> создание схем бизнес-процессов (BPMN) и презентаций для заказчиков.</li>
+          <li><b>Самообразование:</b> оперативное изучение новых API-интеграций и технологий.</li>
+        </ul>
+      </div>
     </section>
 
     <!-- SKILLS -->
