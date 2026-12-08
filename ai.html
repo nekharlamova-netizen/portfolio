@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как я сделала этот сайт с помощью ИИ — Наталья Харламова</title>
+<style>
+  :root{
+    --bg: #f8f6f0; --bg-card: rgba(255, 255, 255, 0.85);
+    --text: #1c1e21; --text-soft: #4a4d52; --line: rgba(0,0,0,0.06);
+    --accent: #2563eb; --accent-2: #7c3aed; --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --tag-bg: #eef2ff;
+    --shadow: 0 12px 32px -8px rgba(28, 30, 33, 0.08); --radius: 24px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #0a0f1d; --bg-card: rgba(18, 26, 47, 0.75);
+      --text: #f0f4f8; --text-soft: #a0aabf; --line: rgba(255, 255, 255, 0.08);
+      --accent: #38bdf8; --accent-2: #818cf8; --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+      --tag-bg: rgba(56, 189, 248, 0.1);
+      --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+    -webkit-font-smoothing:antialiased; padding:48px 20px 80px;
+    position:relative; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 40%), radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.08), transparent 40%);
+  }
+  @media (prefers-color-scheme: dark){ body::before{ background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 40%), radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.1), transparent 40%); } }
+  
+  .container{max-width:800px; margin:0 auto;}
+  
+  .back-btn {
+    display:inline-flex; align-items:center; gap:8px; margin-bottom:24px;
+    color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem;
+    transition:.2s;
+  }
+  .back-btn:hover {transform:translateX(-4px);}
+
+  .card{
+    background:var(--bg-card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:40px; box-shadow:var(--shadow);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  h1{font-size:2rem; line-height:1.2; letter-spacing:-.02em; margin-bottom:16px; background:var(--accent-gradient); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  h2{font-size:1.2rem; font-weight:700; margin:32px 0 16px; border-bottom:1px solid var(--line); padding-bottom:8px;}
+  p {margin-bottom:16px; color:var(--text-soft); font-size:1.05rem;}
+  ul, ol {margin-bottom:16px; padding-left:20px; color:var(--text-soft); font-size:1.05rem;}
+  li {margin-bottom:8px;}
+  
+  .highlight {background:var(--tag-bg); border-left:4px solid var(--accent); padding:16px; border-radius:8px; margin-bottom:20px; font-style:italic;}
+  
+  @media (max-width:600px){
+    body{padding:24px 16px}
+    .card{padding:24px 20px}
+    h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-btn">← Вернуться на главную</a>
+  
+  <div class="card">
+    <h1>Как я сделала этот сайт с помощью ИИ</h1>
+    
+    <p>Этот сайт — не просто визитка. Это <b>живой пример того, как я применяю современные инструменты в работе аналитика.</b></p>
+    
+    <div class="highlight">
+      Я выступила в роли заказчика (Product Owner) и аналитика: ставила задачи, формулировала требования к дизайну и проверяла, насколько результат им соответствует.
+    </div>
+
+    <h2
