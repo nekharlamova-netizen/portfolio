@@ -124,14 +124,14 @@
 
   @media (max-width:600px){ body{padding:24px 12px 48px} .card{padding:24px 20px} .sidebar{padding:26px 20px} }
 
-  /* СТИЛИ ДЛЯ ПЕЧАТИ (Cmd+P) */
+  /* СТИЛИ ДЛЯ ПЕЧАТИ */
   @media print {
     body { background: #fff !important; color: #000 !important; padding: 0 !important; }
     body::before { display: none !important; }
     .layout { display: block !important; max-width: 100% !important; }
     .sidebar, .card { box-shadow: none !important; border: 1px solid #ddd !important; background: #fff !important; backdrop-filter: none !important; break-inside: avoid; margin-bottom: 20px; padding: 20px !important; }
     .sidebar { position: static !important; }
-    .btn-actions, .contact-list a[href^="https://github"], footer a, .btn-download { display: none !important; }
+    .btn-actions, footer a, .btn-download { display: none !important; }
     .case-grid { display: block !important; }
     .case-card { margin-bottom: 10px; break-inside: avoid; }
     h1 { color: #000 !important; background: none !important; -webkit-text-fill-color: #000 !important; }
@@ -155,8 +155,6 @@
     <div class="contact-list">
       <a href="mailto:n.e.kharlamova@yandex.ru"><span class="icon">✉️</span><span class="value">n.e.kharlamova@yandex.ru</span></a>
       <a href="tel:+79312509118"><span class="icon">📞</span><span class="value">+7 (931) 250-91-18</span></a>
-      <!-- Ссылка на GitHub, чтобы показать работу с ИИ -->
-      <a href="https://github.com/nekharlamova-netizen" target="_blank"><span class="icon">🐙</span><span class="value">github.com/nekharlamova-netizen</span></a>
     </div>
 
     <div class="btn-actions">
