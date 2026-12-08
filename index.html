@@ -6,7 +6,7 @@
 <title>Наталья Харламова — Бизнес / Системный аналитик</title>
 <meta name="description" content="Бизнес-аналитик с 10+ годами опыта в автоматизации процессов, интеграциях REST API, 1С, логистике и маркетплейсах.">
 <script>
-  // Скрипт для мгновенного применения темы (чтобы не мигало при загрузке)
+  // Мгновенное применение темы при загрузке
   (function() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
@@ -24,7 +24,7 @@
     --shadow: 0 12px 32px -8px rgba(28, 30, 33, 0.08); --radius: 24px;
   }
   
-  /* ТЁМНАЯ ТЕМА (включается через кнопку) */
+  /* ТЁМНАЯ ТЕМА */
   [data-theme="dark"] {
     --bg: #0a0f1d; --bg-card: rgba(18, 26, 47, 0.75);
     --text: #f0f4f8; --text-soft: #a0aabf; --muted: #5e6a81; --line: rgba(255, 255, 255, 0.08);
@@ -107,21 +107,36 @@
   .summary{font-size:1.05rem; color:var(--text-soft); line-height:1.7;}
   .summary strong{color:var(--text); font-weight:600}
 
-      <!-- БЛОК СО СЧЕТЧИКАМИ -->
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number" data-target="10" data-suffix="">0</div>
-          <div class="stat-label">Лет в аналитике</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="15" data-suffix="+">0</div>
-          <div class="stat-label">Проектов</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="10" data-suffix="+">0</div>
-          <div class="stat-label">Интеграций</div>
-        </div>
-      </div>
+  /* БЛОК СО СЧЕТЧИКАМИ */
+  .stats-grid {
+    display: grid !important; 
+    grid-template-columns: repeat(3, 1fr) !important; 
+    gap: 16px; 
+    margin-top: 24px;
+    padding-top: 24px; 
+    border-top: 1px dashed var(--line);
+  }
+  @media (max-width: 600px) { 
+    .stats-grid { grid-template-columns: 1fr !important; } 
+  }
+  .stat-item { text-align: center !important; }
+  .stat-number {
+    font-size: 2.2rem !important; 
+    font-weight: 800 !important; 
+    line-height: 1 !important;
+    background: var(--accent-gradient) !important;
+    -webkit-background-clip: text !important; 
+    background-clip: text !important; 
+    -webkit-text-fill-color: transparent !important;
+    margin-bottom: 6px !important;
+  }
+  .stat-label { 
+    font-size: 0.85rem !important; 
+    color: var(--text-soft) !important; 
+    font-weight: 500 !important; 
+    text-transform: uppercase !important; 
+    letter-spacing: 0.05em !important; 
+  }
 
   /* CASE CARDS */
   .case-grid {display:grid; grid-template-columns:1fr 1fr; gap:16px;}
@@ -239,15 +254,15 @@
       <!-- БЛОК СО СЧЕТЧИКАМИ -->
       <div class="stats-grid">
         <div class="stat-item">
-          <div class="stat-number" data-target="20" data-suffix="">0</div>
-          <div class="stat-label">Лет опыта</div>
+          <div class="stat-number" data-target="10" data-suffix="">0</div>
+          <div class="stat-label">Лет в аналитике</div>
         </div>
         <div class="stat-item">
           <div class="stat-number" data-target="15" data-suffix="+">0</div>
           <div class="stat-label">Проектов</div>
         </div>
         <div class="stat-item">
-          <div class="stat-number" data-target="8" data-suffix="">0</div>
+          <div class="stat-number" data-target="10" data-suffix="+">0</div>
           <div class="stat-label">Интеграций</div>
         </div>
       </div>
@@ -398,35 +413,26 @@
 </div>
 
 <script>
-  // ЛОГИКА СМЕНЫ ТЕМЫ
+  // СМЕНА ТЕМЫ
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon = document.getElementById('themeIcon');
   const htmlElement = document.documentElement;
 
-  // Проверяем текущую тему при загрузке
   const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  
-  // Если сохраненной темы нет, но системная темная — ставим иконку луны, иначе солнца
-  if (currentTheme === 'dark') {
-    themeIcon.textContent = '☀️'; // Если тема тёмная, показываем солнце (чтобы переключить на светлую)
-  } else {
-    themeIcon.textContent = '🌙'; // Если светлая, показываем луну
-  }
+  if (currentTheme === 'dark') themeIcon.textContent = '☀️'; else themeIcon.textContent = '🌙';
 
-  // Обработчик клика
   themeToggle.addEventListener('click', () => {
     const isDark = htmlElement.getAttribute('data-theme') === 'dark';
     const newTheme = isDark ? 'light' : 'dark';
     
     htmlElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
-    
     themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
   });
 
   // АНИМАЦИЯ СЧЕТЧИКОВ
   const counters = document.querySelectorAll('.stat-number');
-  const speed = 50; // Скорость анимации (меньше = быстрее)
+  const speed = 50;
 
   const animateCounters = () => {
     counters.forEach(counter => {
@@ -444,7 +450,6 @@
     });
   };
 
-  // Запускаем анимацию, когда пользователь доскроллит до блока
   const statsGrid = document.querySelector('.stats-grid');
   let animated = false;
 
