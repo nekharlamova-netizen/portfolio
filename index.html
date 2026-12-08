@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Наталья Харламова — Бизнес / Системный аналитик</title>
 <meta name="description" content="Бизнес-аналитик с 10+ годами опыта в автоматизации процессов, интеграциях REST API, 1С, логистике и маркетплейсах.">
+<script>
+  // Скрипт для мгновенного применения темы (чтобы не мигало при загрузке)
+  (function() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+  })();
+</script>
 <style>
+  /* ЦВЕТОВАЯ ГАММА */
   :root{
     --bg: #f8f6f0; --bg-card: rgba(255, 255, 255, 0.85);
     --text: #1c1e21; --text-soft: #4a4d52; --muted: #8a8d93; --line: rgba(0,0,0,0.06);
@@ -13,15 +23,16 @@
     --tag-bg: #eef2ff; --tag-text: #3730a3;
     --shadow: 0 12px 32px -8px rgba(28, 30, 33, 0.08); --radius: 24px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg: #0a0f1d; --bg-card: rgba(18, 26, 47, 0.75);
-      --text: #f0f4f8; --text-soft: #a0aabf; --muted: #5e6a81; --line: rgba(255, 255, 255, 0.08);
-      --accent: #38bdf8; --accent-2: #818cf8; --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
-      --tag-bg: rgba(56, 189, 248, 0.1); --tag-text: #7dd3fc;
-      --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
-    }
+  
+  /* ТЁМНАЯ ТЕМА (включается через кнопку) */
+  [data-theme="dark"] {
+    --bg: #0a0f1d; --bg-card: rgba(18, 26, 47, 0.75);
+    --text: #f0f4f8; --text-soft: #a0aabf; --muted: #5e6a81; --line: rgba(255, 255, 255, 0.08);
+    --accent: #38bdf8; --accent-2: #818cf8; --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --tag-bg: rgba(56, 189, 248, 0.1); --tag-text: #7dd3fc;
+    --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
   }
+
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -29,20 +40,34 @@
     background:var(--bg); color:var(--text); line-height:1.65;
     -webkit-font-smoothing:antialiased; padding:48px 20px 80px;
     position:relative; overflow-x:hidden;
+    transition: background-color 0.4s, color 0.4s;
   }
   body::before{
     content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
     background: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 40%), radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.08), transparent 40%);
+    transition: background 0.4s;
   }
-  @media (prefers-color-scheme: dark){ body::before{ background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 40%), radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.1), transparent 40%); } }
+  [data-theme="dark"] body::before{ background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 40%), radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.1), transparent 40%); }
   
   a{color:var(--accent);text-decoration:none;transition:.2s}
   a:hover{opacity:.8}
   .layout{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:start;}
   @media (max-width:900px){ .layout{grid-template-columns:1fr;gap:20px} }
 
+  /* КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ */
+  .theme-toggle {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--bg-card); border: 1px solid var(--line);
+    box-shadow: var(--shadow); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; backdrop-filter: blur(12px);
+    transition: transform 0.3s, background 0.3s;
+  }
+  .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+
   /* SIDEBAR */
-  .sidebar{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:32px 26px; box-shadow:var(--shadow); position:sticky; top:24px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);}
+  .sidebar{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:32px 26px; box-shadow:var(--shadow); position:sticky; top:24px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background 0.4s, border 0.4s;}
   @media (max-width:900px){.sidebar{position:static}}
   .photo-wrap{display:flex; justify-content:center; margin-bottom:20px;}
   .photo{width:140px; height:140px; border-radius:50%; object-fit:cover; border:4px solid transparent; background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box, var(--accent-gradient) border-box; box-shadow:0 10px 25px -10px rgba(37, 99, 235, 0.5); transition:transform .4s;}
@@ -70,7 +95,7 @@
 
   /* MAIN */
   .main{display:flex; flex-direction:column; gap:24px}
-  .card{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation:fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both;}
+  .card{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation:fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both; transition: background 0.4s, border 0.4s;}
   @keyframes fadeUp{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)}}
   .card:nth-child(1){animation-delay:.05s}
   .card:nth-child(2){animation-delay:.1s}
@@ -81,6 +106,21 @@
   .section-title h2{font-size:1.25rem; font-weight:700; letter-spacing:-.02em;}
   .summary{font-size:1.05rem; color:var(--text-soft); line-height:1.7;}
   .summary strong{color:var(--text); font-weight:600}
+
+  /* БЛОК СО СЧЕТЧИКАМИ */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px;
+    padding-top: 24px; border-top: 1px dashed var(--line);
+  }
+  @media (max-width:600px){ .stats-grid { grid-template-columns: 1fr; } }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-size: 2.2rem; font-weight: 800; line-height: 1;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text-soft); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
 
   /* CASE CARDS */
   .case-grid {display:grid; grid-template-columns:1fr 1fr; gap:16px;}
@@ -131,16 +171,22 @@
     .layout { display: block !important; max-width: 100% !important; }
     .sidebar, .card { box-shadow: none !important; border: 1px solid #ddd !important; background: #fff !important; backdrop-filter: none !important; break-inside: avoid; margin-bottom: 20px; padding: 20px !important; }
     .sidebar { position: static !important; }
-    .btn-actions, footer a, .btn-download { display: none !important; }
+    .btn-actions, footer a, .btn-download, .theme-toggle { display: none !important; }
     .case-grid { display: block !important; }
     .case-card { margin-bottom: 10px; break-inside: avoid; }
     h1 { color: #000 !important; background: none !important; -webkit-text-fill-color: #000 !important; }
     .photo { width: 100px !important; height: 100px !important; }
     .tag, .skill { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; }
+    .stats-grid { display: flex !important; justify-content: space-between; }
   }
 </style>
 </head>
 <body>
+
+<!-- Кнопка смены темы -->
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+  <span id="themeIcon">🌙</span>
+</button>
 
 <div class="layout">
   <aside class="sidebar">
@@ -188,6 +234,22 @@
         между бизнесом и технической командой: от обсуждения задачи с заказчиком
         до постановки требований разработчикам, тестирования и внедрения.
       </p>
+
+      <!-- БЛОК СО СЧЕТЧИКАМИ -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="20" data-suffix="">0</div>
+          <div class="stat-label">Лет опыта</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="15" data-suffix="+">0</div>
+          <div class="stat-label">Проектов</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="8" data-suffix="">0</div>
+          <div class="stat-label">Интеграций</div>
+        </div>
+      </div>
     </section>
 
     <!-- ИЗБРАННЫЕ КЕЙСЫ -->
@@ -333,6 +395,67 @@
     </footer>
   </main>
 </div>
+
+<script>
+  // ЛОГИКА СМЕНЫ ТЕМЫ
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const htmlElement = document.documentElement;
+
+  // Проверяем текущую тему при загрузке
+  const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  
+  // Если сохраненной темы нет, но системная темная — ставим иконку луны, иначе солнца
+  if (currentTheme === 'dark') {
+    themeIcon.textContent = '☀️'; // Если тема тёмная, показываем солнце (чтобы переключить на светлую)
+  } else {
+    themeIcon.textContent = '🌙'; // Если светлая, показываем луну
+  }
+
+  // Обработчик клика
+  themeToggle.addEventListener('click', () => {
+    const isDark = htmlElement.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    
+    htmlElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+  });
+
+  // АНИМАЦИЯ СЧЕТЧИКОВ
+  const counters = document.querySelectorAll('.stat-number');
+  const speed = 50; // Скорость анимации (меньше = быстрее)
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const count = +counter.innerText.replace(suffix, '');
+      const increment = target / speed;
+
+      if (count < target) {
+        counter.innerText = Math.ceil(count + increment);
+        setTimeout(animateCounters, 20);
+      } else {
+        counter.innerText = target + suffix;
+      }
+    });
+  };
+
+  // Запускаем анимацию, когда пользователь доскроллит до блока
+  const statsGrid = document.querySelector('.stats-grid');
+  let animated = false;
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !animated) {
+      animateCounters();
+      animated = true;
+    }
+  }, { threshold: 0.5 });
+
+  if (statsGrid) observer.observe(statsGrid);
+</script>
 
 </body>
 </html>
