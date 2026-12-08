@@ -6,45 +6,22 @@
 <title>Наталья Харламова — Бизнес / Системный аналитик</title>
 <meta name="description" content="Бизнес-аналитик с 10+ годами опыта в автоматизации процессов, интеграциях REST API, 1С, логистике и маркетплейсах.">
 <style>
-  /* ЦВЕТОВАЯ ГАММА */
   :root{
-    --bg: #f8f6f0; /* Тёплый кремовый фон */
-    --bg-card: rgba(255, 255, 255, 0.85); /* Полупрозрачные карточки для эффекта стекла */
-    --text: #1c1e21;
-    --text-soft: #4a4d52;
-    --muted: #8a8d93;
-    --line: rgba(0, 0, 0, 0.06);
-    
-    --accent: #2563eb; /* Глубокий электрик */
-    --accent-2: #7c3aed; /* Фиолетовый */
-    --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
-    
-    --tag-bg: #eef2ff;
-    --tag-text: #3730a3;
-    --shadow: 0 12px 32px -8px rgba(28, 30, 33, 0.08);
-    --radius: 24px;
+    --bg: #f8f6f0; --bg-card: rgba(255, 255, 255, 0.85);
+    --text: #1c1e21; --text-soft: #4a4d52; --muted: #8a8d93; --line: rgba(0,0,0,0.06);
+    --accent: #2563eb; --accent-2: #7c3aed; --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --tag-bg: #eef2ff; --tag-text: #3730a3;
+    --shadow: 0 12px 32px -8px rgba(28, 30, 33, 0.08); --radius: 24px;
   }
-
-  /* ТЁМНАЯ ТЕМА */
   @media (prefers-color-scheme: dark){
     :root{
-      --bg: #0a0f1d; /* Глубокий космос */
-      --bg-card: rgba(18, 26, 47, 0.75);
-      --text: #f0f4f8;
-      --text-soft: #a0aabf;
-      --muted: #5e6a81;
-      --line: rgba(255, 255, 255, 0.08);
-      
-      --accent: #38bdf8; /* Неоновый аквамарин */
-      --accent-2: #818cf8; /* Мягкий индиго */
-      --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
-      
-      --tag-bg: rgba(56, 189, 248, 0.1);
-      --tag-text: #7dd3fc;
+      --bg: #0a0f1d; --bg-card: rgba(18, 26, 47, 0.75);
+      --text: #f0f4f8; --text-soft: #a0aabf; --muted: #5e6a81; --line: rgba(255, 255, 255, 0.08);
+      --accent: #38bdf8; --accent-2: #818cf8; --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+      --tag-bg: rgba(56, 189, 248, 0.1); --tag-text: #7dd3fc;
       --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
     }
   }
-
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -53,92 +30,47 @@
     -webkit-font-smoothing:antialiased; padding:48px 20px 80px;
     position:relative; overflow-x:hidden;
   }
-
-  /* Мягкие цветовые пятна на фоне */
   body::before{
     content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
-    background:
-      radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 40%),
-      radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.08), transparent 40%);
+    background: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 40%), radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.08), transparent 40%);
   }
-  @media (prefers-color-scheme: dark){
-    body::before{
-      background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.1), transparent 40%);
-    }
-  }
-
+  @media (prefers-color-scheme: dark){ body::before{ background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 40%), radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.1), transparent 40%); } }
+  
   a{color:var(--accent);text-decoration:none;transition:.2s}
   a:hover{opacity:.8}
-
-  .layout{
-    max-width:1080px; margin:0 auto;
-    display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:start;
-  }
+  .layout{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:start;}
   @media (max-width:900px){ .layout{grid-template-columns:1fr;gap:20px} }
 
-  /* ---------- SIDEBAR ---------- */
-  .sidebar{
-    background:var(--bg-card); border:1px solid var(--line);
-    border-radius:var(--radius); padding:32px 26px;
-    box-shadow:var(--shadow); position:sticky; top:24px;
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  }
+  /* SIDEBAR */
+  .sidebar{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:32px 26px; box-shadow:var(--shadow); position:sticky; top:24px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);}
   @media (max-width:900px){.sidebar{position:static}}
   .photo-wrap{display:flex; justify-content:center; margin-bottom:20px;}
-  .photo{
-    width:140px; height:140px; border-radius:50%; object-fit:cover;
-    border:4px solid transparent;
-    background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-                var(--accent-gradient) border-box;
-    box-shadow:0 10px 25px -10px rgba(37, 99, 235, 0.5); transition:transform .4s;
-  }
+  .photo{width:140px; height:140px; border-radius:50%; object-fit:cover; border:4px solid transparent; background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box, var(--accent-gradient) border-box; box-shadow:0 10px 25px -10px rgba(37, 99, 235, 0.5); transition:transform .4s;}
   .photo:hover{transform:scale(1.04) rotate(-1deg)}
-  
-  .sidebar h1{
-    font-size:1.6rem; line-height:1.2; letter-spacing:-.02em;
-    text-align:center; margin-bottom:6px;
-    background:var(--accent-gradient);
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  }
+  .sidebar h1{font-size:1.6rem; line-height:1.2; letter-spacing:-.02em; text-align:center; margin-bottom:6px; background:var(--accent-gradient); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
   .sidebar .role{text-align:center; font-size:.95rem; color:var(--text-soft); margin-bottom:22px;}
   .divider{height:1px; background:var(--line); margin:20px 0;}
   
   .contact-list{display:flex; flex-direction:column; gap:10px; font-size:.9rem}
-  .contact-list a{
-    display:flex; align-items:center; gap:10px; color:var(--text-soft);
-    padding:8px 10px; border-radius:10px; transition:.2s;
-  }
+  .contact-list a{display:flex; align-items:center; gap:10px; color:var(--text-soft); padding:8px 10px; border-radius:10px; transition:.2s;}
   .contact-list a:hover{background:var(--tag-bg); color:var(--accent); opacity:1; transform:translateX(4px);}
   .contact-list .icon{font-size:1rem; width:20px; text-align:center; flex-shrink:0;}
   .contact-list span.value{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
-  .btn-download{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    margin-top:24px; padding:14px 16px;
-    background:var(--accent-gradient); color:#fff;
-    font-size:.95rem; font-weight:600;
-    border-radius:14px; text-decoration:none;
-    box-shadow:0 6px 20px rgba(37, 99, 235, 0.3); transition:transform .2s, box-shadow .2s;
-  }
+  .btn-actions {display:flex; flex-direction:column; gap:10px; margin-top:24px;}
+  .btn-download, .btn-tg {display:flex; align-items:center; justify-content:center; gap:8px; padding:14px 16px; font-size:.95rem; font-weight:600; border-radius:14px; text-decoration:none; transition:transform .2s, box-shadow .2s;}
+  .btn-download{background:var(--accent-gradient); color:#fff; box-shadow:0 6px 20px rgba(37, 99, 235, 0.3);}
   .btn-download:hover{transform:translateY(-3px); box-shadow:0 10px 25px rgba(37, 99, 235, 0.4); opacity:1;}
+  .btn-tg{background:#229ED9; color:#fff; box-shadow:0 6px 20px rgba(34, 158, 217, 0.3);}
+  .btn-tg:hover{transform:translateY(-3px); box-shadow:0 10px 25px rgba(34, 158, 217, 0.4); opacity:1;}
 
   .side-block{margin-top:24px}
-  .side-block h3{
-    font-size:.75rem; text-transform:uppercase; letter-spacing:.12em;
-    color:var(--muted); margin-bottom:10px; font-weight:700;
-  }
+  .side-block h3{font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:10px; font-weight:700;}
   .lang-row{display:flex; justify-content:space-between; font-size:.88rem; color:var(--text-soft); margin-bottom:6px;}
 
-  /* ---------- MAIN ---------- */
+  /* MAIN */
   .main{display:flex; flex-direction:column; gap:24px}
-  .card{
-    background:var(--bg-card); border:1px solid var(--line);
-    border-radius:var(--radius); padding:32px; box-shadow:var(--shadow);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    animation:fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
+  .card{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation:fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both;}
   @keyframes fadeUp{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)}}
   .card:nth-child(1){animation-delay:.05s}
   .card:nth-child(2){animation-delay:.1s}
@@ -150,12 +82,18 @@
   .summary{font-size:1.05rem; color:var(--text-soft); line-height:1.7;}
   .summary strong{color:var(--text); font-weight:600}
 
+  /* CASE CARDS */
+  .case-grid {display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:600px){.case-grid{grid-template-columns:1fr}}
+  .case-card {background:var(--bg-card); border:1px solid var(--line); border-radius:16px; padding:20px; transition:.3s; position:relative; overflow:hidden;}
+  .case-card:hover {transform:translateY(-4px); box-shadow:0 12px 24px -10px rgba(0,0,0,0.15); border-color:var(--accent);}
+  .case-card h4 {font-size:1rem; margin-bottom:8px; color:var(--text);}
+  .case-card p {font-size:.9rem; color:var(--text-soft); margin-bottom:12px;}
+  .case-card .result-tag {display:inline-block; background:var(--tag-bg); color:var(--accent); font-size:.8rem; font-weight:700; padding:4px 10px; border-radius:6px;}
+
   /* TAGS */
   .tags{display:flex; flex-wrap:wrap; gap:10px}
-  .tag{
-    background:var(--tag-bg); color:var(--tag-text); padding:7px 14px; border-radius:100px;
-    font-size:.85rem; font-weight:600; border:1px solid transparent; transition:.2s;
-  }
+  .tag{background:var(--tag-bg); color:var(--tag-text); padding:7px 14px; border-radius:100px; font-size:.85rem; font-weight:600; border:1px solid transparent; transition:.2s;}
   .tag:hover{transform:translateY(-2px); border-color:var(--accent); box-shadow:0 4px 12px rgba(0,0,0,0.05);}
 
   /* TIMELINE */
@@ -172,10 +110,8 @@
   .job li{position:relative; padding-left:20px; font-size:.95rem; color:var(--text-soft); line-height:1.5;}
   .job li::before{content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50%; background:var(--accent); opacity:.5;}
   .job li b{color:var(--text); font-weight:600}
-  
   .result{margin-top:16px; padding:14px 16px; background:var(--tag-bg); border-left:3px solid var(--accent); border-radius:8px; font-size:.9rem; color:var(--text-soft); font-weight:500;}
 
-  /* GRID for education */
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   @media (max-width:600px){.grid{grid-template-columns:1fr}}
   .mini{padding:20px; border-radius:16px; background:var(--tag-bg); border:1px solid var(--line);}
@@ -183,7 +119,25 @@
   .mini p{font-size:.9rem; color:var(--text-soft); line-height:1.4;}
   
   footer{text-align:center; margin-top:24px; font-size:.85rem; color:var(--muted); font-weight:500;}
+  footer a {color:var(--muted); text-decoration:underline; text-decoration-color: rgba(0,0,0,0.2);}
+  footer a:hover {color:var(--accent); text-decoration-color: var(--accent);}
+
   @media (max-width:600px){ body{padding:24px 12px 48px} .card{padding:24px 20px} .sidebar{padding:26px 20px} }
+
+  /* СТИЛИ ДЛЯ ПЕЧАТИ (Cmd+P) */
+  @media print {
+    body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+    body::before { display: none !important; }
+    .layout { display: block !important; max-width: 100% !important; }
+    .sidebar, .card { box-shadow: none !important; border: 1px solid #ddd !important; background: #fff !important; backdrop-filter: none !important; break-inside: avoid; margin-bottom: 20px; padding: 20px !important; }
+    .sidebar { position: static !important; }
+    .btn-actions, .contact-list a[href^="https://github"], footer a, .btn-download { display: none !important; }
+    .case-grid { display: block !important; }
+    .case-card { margin-bottom: 10px; break-inside: avoid; }
+    h1 { color: #000 !important; background: none !important; -webkit-text-fill-color: #000 !important; }
+    .photo { width: 100px !important; height: 100px !important; }
+    .tag, .skill { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; }
+  }
 </style>
 </head>
 <body>
@@ -201,12 +155,18 @@
     <div class="contact-list">
       <a href="mailto:n.e.kharlamova@yandex.ru"><span class="icon">✉️</span><span class="value">n.e.kharlamova@yandex.ru</span></a>
       <a href="tel:+79312509118"><span class="icon">📞</span><span class="value">+7 (931) 250-91-18</span></a>
-      <a href="https://t.me/nuts_kh"><span class="icon">✈️</span><span class="value">@nuts_kh</span></a>
+      <!-- Ссылка на GitHub, чтобы показать работу с ИИ -->
+      <a href="https://github.com/nekharlamova-netizen" target="_blank"><span class="icon">🐙</span><span class="value">github.com/nekharlamova-netizen</span></a>
     </div>
 
-    <a href="resume.pdf" download="Аналитик_ХарламоваНЕ.pdf" class="btn-download">
-      <span>📄</span> Скачать резюме в PDF
-    </a>
+    <div class="btn-actions">
+      <a href="resume.pdf" download="Аналитик_ХарламоваНЕ.pdf" class="btn-download">
+        <span>📄</span> Скачать резюме в PDF
+      </a>
+      <a href="https://t.me/nuts_kh" target="_blank" class="btn-tg">
+        <span>✈️</span> Написать в Telegram
+      </a>
+    </div>
 
     <div class="side-block">
       <h3>Языки</h3>
@@ -230,6 +190,33 @@
         между бизнесом и технической командой: от обсуждения задачи с заказчиком
         до постановки требований разработчикам, тестирования и внедрения.
       </p>
+    </section>
+
+    <!-- ИЗБРАННЫЕ КЕЙСЫ -->
+    <section class="card">
+      <div class="section-title"><span class="bar"></span><h2>Избранные кейсы</h2></div>
+      <div class="case-grid">
+        <div class="case-card">
+          <h4>Автоматизация контроля лидов</h4>
+          <p>В компании «Гарвин» проработала схему автоматизации этапов сделки. Настроила прозрачность обработки обращений и поставила задачи разработке.</p>
+          <span class="result-tag">Сокращение времени ответа</span>
+        </div>
+        <div class="case-card">
+          <h4>Интеграция с маркетплейсами</h4>
+          <p>Участвовала в проекте обмена данными с Ozon, Яндекс Маркет и СберМегаМаркет через API. Описала бизнес-процессы для масштабирования продаж.</p>
+          <span class="result-tag">Рост каналов продаж</span>
+        </div>
+        <div class="case-card">
+          <h4>Оптимизация WMS-систем</h4>
+          <p>Работала с WMS Infor и Logicon: выявляла узкие места, внедряла ролевую модель и оптимизировала складские процессы.</p>
+          <span class="result-tag">Ускорение складских операций</span>
+        </div>
+        <div class="case-card">
+          <h4>Развитие интеграционного продукта</h4>
+          <p>В компании «Комус» формирую требования к новым сценариям интеграции с системами клиентов. Провожу демонстрации функционала заказчикам.</p>
+          <span class="result-tag">Расширение продукта</span>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -342,7 +329,10 @@
       </div>
     </section>
 
-    <footer>© Наталья Харламова · Санкт-Петербург</footer>
+    <footer>
+      © Наталья Харламова · Санкт-Петербург<br>
+      <a href="ai.html">Как я сделала этот сайт с помощью ИИ</a>
+    </footer>
   </main>
 </div>
 
