@@ -158,7 +158,8 @@
   .job{position:relative; padding-bottom:32px;}
   .job:last-child{padding-bottom:0}
   .job::before{content:""; position:absolute; left:-28px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--bg-card); border:3px solid var(--accent); box-shadow:0 0 0 4px rgba(37, 99, 235, 0.15);}
-  .job-head{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; margin-bottom:4px;}
+  .job-head{display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:4px; flex-wrap: nowrap;}
+  .job h3 { flex: 1; padding-right: 10px; }
   .job h3{font-size:1.1rem; font-weight:700; letter-spacing:-.01em;}
   .job .period{font-size:.8rem; font-weight:700; color:var(--accent); background:var(--tag-bg); padding:4px 12px; border-radius:100px; white-space:nowrap;}
   .job .company{color:var(--text-soft); font-size:.95rem; margin-bottom:12px; font-weight:500;}
