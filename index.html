@@ -6,41 +6,69 @@
 <title>Наталья Харламова — Бизнес / Системный аналитик</title>
 <meta name="description" content="Бизнес-аналитик с 10+ годами опыта в автоматизации процессов, интеграциях REST API, 1С, логистике и маркетплейсах.">
 <style>
+  /* ЦВЕТОВАЯ ГАММА */
   :root{
-    --bg:#f6f7fb;
-    --bg-card:#ffffff;
-    --text:#0f172a;
-    --text-soft:#475569;
-    --muted:#94a3b8;
-    --line:#e5e9f2;
-    --accent:#4f46e5;
-    --accent-2:#06b6d4;
-    --tag-bg:#eef2ff;
-    --tag-text:#4338ca;
-    --shadow:0 10px 30px -12px rgba(15,23,42,.12);
-    --radius:18px;
+    --bg: #f8f6f0; /* Тёплый кремовый фон */
+    --bg-card: rgba(255, 255, 255, 0.85); /* Полупрозрачные карточки для эффекта стекла */
+    --text: #1c1e21;
+    --text-soft: #4a4d52;
+    --muted: #8a8d93;
+    --line: rgba(0, 0, 0, 0.06);
+    
+    --accent: #2563eb; /* Глубокий электрик */
+    --accent-2: #7c3aed; /* Фиолетовый */
+    --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    
+    --tag-bg: #eef2ff;
+    --tag-text: #3730a3;
+    --shadow: 0 12px 32px -8px rgba(28, 30, 33, 0.08);
+    --radius: 24px;
   }
+
+  /* ТЁМНАЯ ТЕМА */
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0b1120; --bg-card:#111a2e; --text:#e6edf7; --text-soft:#a7b4c9;
-      --muted:#64748b; --line:#1e293b; --accent:#818cf8; --accent-2:#22d3ee;
-      --tag-bg:#1e293b; --tag-text:#a5b4fc; --shadow:0 12px 36px -14px rgba(0,0,0,.6);
+      --bg: #0a0f1d; /* Глубокий космос */
+      --bg-card: rgba(18, 26, 47, 0.75);
+      --text: #f0f4f8;
+      --text-soft: #a0aabf;
+      --muted: #5e6a81;
+      --line: rgba(255, 255, 255, 0.08);
+      
+      --accent: #38bdf8; /* Неоновый аквамарин */
+      --accent-2: #818cf8; /* Мягкий индиго */
+      --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+      
+      --tag-bg: rgba(56, 189, 248, 0.1);
+      --tag-text: #7dd3fc;
+      --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
     }
   }
+
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
     background:var(--bg); color:var(--text); line-height:1.65;
     -webkit-font-smoothing:antialiased; padding:48px 20px 80px;
+    position:relative; overflow-x:hidden;
   }
+
+  /* Мягкие цветовые пятна на фоне */
   body::before{
-    content:""; position:fixed; inset:0;
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
     background:
-      radial-gradient(600px 300px at 10% -5%, rgba(79,70,229,.14), transparent 60%),
-      radial-gradient(500px 260px at 95% 5%, rgba(6,182,212,.12), transparent 60%);
-    pointer-events:none; z-index:-1;
+      radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.08), transparent 40%);
   }
+  @media (prefers-color-scheme: dark){
+    body::before{
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.1), transparent 40%);
+    }
+  }
+
   a{color:var(--accent);text-decoration:none;transition:.2s}
   a:hover{opacity:.8}
 
@@ -55,6 +83,7 @@
     background:var(--bg-card); border:1px solid var(--line);
     border-radius:var(--radius); padding:32px 26px;
     box-shadow:var(--shadow); position:sticky; top:24px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   @media (max-width:900px){.sidebar{position:static}}
   .photo-wrap{display:flex; justify-content:center; margin-bottom:20px;}
@@ -62,93 +91,98 @@
     width:140px; height:140px; border-radius:50%; object-fit:cover;
     border:4px solid transparent;
     background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-                linear-gradient(135deg,var(--accent),var(--accent-2)) border-box;
-    box-shadow:0 8px 24px -8px rgba(79,70,229,.4); transition:transform .4s;
+                var(--accent-gradient) border-box;
+    box-shadow:0 10px 25px -10px rgba(37, 99, 235, 0.5); transition:transform .4s;
   }
   .photo:hover{transform:scale(1.04) rotate(-1deg)}
+  
   .sidebar h1{
-    font-size:1.5rem; line-height:1.25; letter-spacing:-.02em;
+    font-size:1.6rem; line-height:1.2; letter-spacing:-.02em;
     text-align:center; margin-bottom:6px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    background:var(--accent-gradient);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .sidebar .role{text-align:center; font-size:.92rem; color:var(--text-soft); margin-bottom:22px;}
+  .sidebar .role{text-align:center; font-size:.95rem; color:var(--text-soft); margin-bottom:22px;}
   .divider{height:1px; background:var(--line); margin:20px 0;}
+  
   .contact-list{display:flex; flex-direction:column; gap:10px; font-size:.9rem}
   .contact-list a{
     display:flex; align-items:center; gap:10px; color:var(--text-soft);
     padding:8px 10px; border-radius:10px; transition:.2s;
   }
-  .contact-list a:hover{background:var(--tag-bg); color:var(--accent); opacity:1;}
+  .contact-list a:hover{background:var(--tag-bg); color:var(--accent); opacity:1; transform:translateX(4px);}
   .contact-list .icon{font-size:1rem; width:20px; text-align:center; flex-shrink:0;}
   .contact-list span.value{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
-  .side-block{margin-top:22px}
+  .btn-download{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:24px; padding:14px 16px;
+    background:var(--accent-gradient); color:#fff;
+    font-size:.95rem; font-weight:600;
+    border-radius:14px; text-decoration:none;
+    box-shadow:0 6px 20px rgba(37, 99, 235, 0.3); transition:transform .2s, box-shadow .2s;
+  }
+  .btn-download:hover{transform:translateY(-3px); box-shadow:0 10px 25px rgba(37, 99, 235, 0.4); opacity:1;}
+
+  .side-block{margin-top:24px}
   .side-block h3{
-    font-size:.72rem; text-transform:uppercase; letter-spacing:.1em;
+    font-size:.75rem; text-transform:uppercase; letter-spacing:.12em;
     color:var(--muted); margin-bottom:10px; font-weight:700;
   }
   .lang-row{display:flex; justify-content:space-between; font-size:.88rem; color:var(--text-soft); margin-bottom:6px;}
-
-  .btn-download{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    margin-top:24px; padding:12px 16px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#fff; font-size:.9rem; font-weight:600;
-    border-radius:12px; text-decoration:none;
-    box-shadow:0 4px 14px rgba(79,70,229,.35); transition:transform .2s, box-shadow .2s;
-  }
-  .btn-download:hover{transform:translateY(-2px); box-shadow:0 6px 20px rgba(79,70,229,.45); opacity:1;}
 
   /* ---------- MAIN ---------- */
   .main{display:flex; flex-direction:column; gap:24px}
   .card{
     background:var(--bg-card); border:1px solid var(--line);
     border-radius:var(--radius); padding:32px; box-shadow:var(--shadow);
-    animation:fadeUp .5s ease both;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    animation:fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  @keyframes fadeUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)}}
   .card:nth-child(1){animation-delay:.05s}
   .card:nth-child(2){animation-delay:.1s}
   .card:nth-child(3){animation-delay:.15s}
 
   .section-title{display:flex; align-items:center; gap:12px; margin-bottom:22px;}
-  .section-title .bar{width:4px; height:22px; border-radius:2px; background:linear-gradient(180deg,var(--accent),var(--accent-2));}
-  .section-title h2{font-size:1.2rem; font-weight:700; letter-spacing:-.01em;}
-  .summary{font-size:1rem; color:var(--text-soft); line-height:1.75;}
+  .section-title .bar{width:5px; height:24px; border-radius:3px; background:var(--accent-gradient);}
+  .section-title h2{font-size:1.25rem; font-weight:700; letter-spacing:-.02em;}
+  .summary{font-size:1.05rem; color:var(--text-soft); line-height:1.7;}
   .summary strong{color:var(--text); font-weight:600}
 
   /* TAGS */
-  .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .tags{display:flex; flex-wrap:wrap; gap:10px}
   .tag{
-    background:var(--tag-bg); color:var(--tag-text); padding:6px 13px; border-radius:999px;
-    font-size:.82rem; font-weight:500; border:1px solid transparent; transition:.2s;
+    background:var(--tag-bg); color:var(--tag-text); padding:7px 14px; border-radius:100px;
+    font-size:.85rem; font-weight:600; border:1px solid transparent; transition:.2s;
   }
-  .tag:hover{transform:translateY(-2px); border-color:var(--accent);}
+  .tag:hover{transform:translateY(-2px); border-color:var(--accent); box-shadow:0 4px 12px rgba(0,0,0,0.05);}
 
   /* TIMELINE */
-  .timeline{position:relative; padding-left:24px}
-  .timeline::before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:linear-gradient(180deg,var(--accent),var(--accent-2)); border-radius:2px; opacity:.35;}
-  .job{position:relative; padding-bottom:26px;}
+  .timeline{position:relative; padding-left:28px}
+  .timeline::before{content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--accent-gradient); border-radius:2px; opacity:.3;}
+  .job{position:relative; padding-bottom:32px;}
   .job:last-child{padding-bottom:0}
-  .job::before{content:""; position:absolute; left:-24px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--bg-card); border:3px solid var(--accent); box-shadow:0 0 0 4px rgba(79,70,229,.12);}
-  .job-head{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; margin-bottom:2px;}
-  .job h3{font-size:1.05rem; font-weight:700; letter-spacing:-.01em;}
-  .job .period{font-size:.8rem; font-weight:600; color:var(--accent); background:var(--tag-bg); padding:3px 10px; border-radius:999px; white-space:nowrap;}
-  .job .company{color:var(--text-soft); font-size:.9rem; margin-bottom:10px}
-  .job ul{padding-left:0; list-style:none; display:flex; flex-direction:column; gap:6px}
-  .job li{position:relative; padding-left:20px; font-size:.93rem; color:var(--text-soft);}
-  .job li::before{content:""; position:absolute; left:2px; top:.65em; width:6px; height:6px; border-radius:50%; background:var(--accent); opacity:.6;}
+  .job::before{content:""; position:absolute; left:-28px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--bg-card); border:3px solid var(--accent); box-shadow:0 0 0 4px rgba(37, 99, 235, 0.15);}
+  .job-head{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; margin-bottom:4px;}
+  .job h3{font-size:1.1rem; font-weight:700; letter-spacing:-.01em;}
+  .job .period{font-size:.8rem; font-weight:700; color:var(--accent); background:var(--tag-bg); padding:4px 12px; border-radius:100px; white-space:nowrap;}
+  .job .company{color:var(--text-soft); font-size:.95rem; margin-bottom:12px; font-weight:500;}
+  .job ul{padding-left:0; list-style:none; display:flex; flex-direction:column; gap:8px}
+  .job li{position:relative; padding-left:20px; font-size:.95rem; color:var(--text-soft); line-height:1.5;}
+  .job li::before{content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50%; background:var(--accent); opacity:.5;}
   .job li b{color:var(--text); font-weight:600}
-  .result{margin-top:12px; padding:12px 14px; background:var(--tag-bg); border-left:3px solid var(--accent); border-radius:8px; font-size:.88rem; color:var(--text-soft);}
+  
+  .result{margin-top:16px; padding:14px 16px; background:var(--tag-bg); border-left:3px solid var(--accent); border-radius:8px; font-size:.9rem; color:var(--text-soft); font-weight:500;}
 
   /* GRID for education */
-  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   @media (max-width:600px){.grid{grid-template-columns:1fr}}
-  .mini{padding:16px; border-radius:12px; background:var(--tag-bg); border:1px solid var(--line);}
-  .mini h4{font-size:.95rem; margin-bottom:4px}
-  .mini p{font-size:.85rem; color:var(--text-soft)}
-  footer{text-align:center; margin-top:20px; font-size:.82rem; color:var(--muted);}
+  .mini{padding:20px; border-radius:16px; background:var(--tag-bg); border:1px solid var(--line);}
+  .mini h4{font-size:1rem; margin-bottom:6px; color:var(--text);}
+  .mini p{font-size:.9rem; color:var(--text-soft); line-height:1.4;}
+  
+  footer{text-align:center; margin-top:24px; font-size:.85rem; color:var(--muted); font-weight:500;}
   @media (max-width:600px){ body{padding:24px 12px 48px} .card{padding:24px 20px} .sidebar{padding:26px 20px} }
 </style>
 </head>
@@ -168,12 +202,11 @@
       <a href="mailto:n.e.kharlamova@yandex.ru"><span class="icon">✉️</span><span class="value">n.e.kharlamova@yandex.ru</span></a>
       <a href="tel:+79312509118"><span class="icon">📞</span><span class="value">+7 (931) 250-91-18</span></a>
       <a href="https://t.me/nuts_kh"><span class="icon">✈️</span><span class="value">@nuts_kh</span></a>
-      <a href="https://set.ki/account/Nd8bJYo"><span class="icon">🔗</span><span class="value">Setka</span></a>
     </div>
 
-<a href="resume.pdf" download="Аналитик_ХарламоваНЕ.pdf" class="btn-download">
-  <span>📄</span> Скачать резюме в PDF
-</a>
+    <a href="resume.pdf" download="Аналитик_ХарламоваНЕ.pdf" class="btn-download">
+      <span>📄</span> Скачать резюме в PDF
+    </a>
 
     <div class="side-block">
       <h3>Языки</h3>
@@ -221,7 +254,7 @@
         <span class="tag">Тестирование</span>
         <span class="tag">Складская логистика</span>
         <span class="tag">WMS (Infor, Logicon)</span>
-        <span class="tag">Маркетплейсы (Ozon, Яндекс Маркет, СберМегаМаркет)</span>
+        <span class="tag">Маркетплейсы</span>
       </div>
     </section>
 
